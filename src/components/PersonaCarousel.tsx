@@ -98,7 +98,7 @@ export function PersonaCarousel({ onOpenCallbackModal }: PersonaCarouselProps) {
         <div className="mt-10">
           <div
             ref={trackRef}
-            className="no-scrollbar flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2"
+            className="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible"
             role="region"
             aria-label="Patient persona carousel"
           >
@@ -111,7 +111,7 @@ export function PersonaCarousel({ onOpenCallbackModal }: PersonaCarouselProps) {
                     setActiveIndex(idx);
                     setSelectedPersona(persona);
                   }}
-                  className={`group snap-start shrink-0 w-full sm:w-[calc(50%-10px)] lg:w-[calc(39%-8px)] rounded-2xl p-5 sm:p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[380px] sm:min-h-[410px] ${
+                  className={`group snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-auto rounded-2xl p-4 sm:p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[220px] ${
                     isActive
                       ? "bg-[#6B736E]/45 border border-[#E8D3A6]/45 shadow-[0_20px_45px_rgba(0,0,0,0.28)]"
                       : "bg-[#5D6661]/35 border border-[#F4F2ED]/14 hover:border-[#E8D3A6]/35 hover:bg-[#66706A]/42"
@@ -123,18 +123,20 @@ export function PersonaCarousel({ onOpenCallbackModal }: PersonaCarouselProps) {
                     </h3>
 
                     {/* Editorial Visual Slot matching card aesthetics */}
-                    <div className="mt-5 flex aspect-[4/3] w-full flex-col items-center justify-center rounded-xl border border-[#F4F2ED]/10 bg-[#142923]/65 p-5 text-center transition-colors group-hover:bg-[#142923]/80">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E8D3A6]/35 bg-[#0D221D]">
+                    <div className="mt-4 flex h-20 w-full flex-row items-center gap-3 rounded-xl border border-[#F4F2ED]/10 bg-[#142923]/65 px-4 text-left transition-colors group-hover:bg-[#142923]/80">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E8D3A6]/35 bg-[#0D221D]">
                         {personaIcons[persona.id] ?? (
                           <Compass className="h-6 w-6 text-[#E8D3A6]" />
                         )}
                       </div>
-                      <span className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#E8D3A6]">
-                        {persona.badge}
-                      </span>
-                      <span className="mt-1 text-[12px] text-[#DDD7CA]/75">
-                        {persona.accentLabel}
-                      </span>
+                      <div className="min-w-0">
+                        <span className="block text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#E8D3A6]">
+                          {persona.badge}
+                        </span>
+                        <span className="mt-1 block text-[11.5px] text-[#DDD7CA]/75">
+                          {persona.accentLabel}
+                        </span>
+                      </div>
                     </div>
                   </div>
 

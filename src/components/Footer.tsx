@@ -32,22 +32,55 @@ export function Footer({ onOpenCallbackModal }: FooterProps) {
               membership inquiries, and personalized care across New York, New
               Jersey, and Florida.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Button
-                variant="gold"
-                size="md"
-                onClick={() => onOpenCallbackModal("Request Callback")}
-              >
-                Request callback
-              </Button>
-              <Button
-                variant="outline-light"
-                size="md"
-                onClick={() => onOpenCallbackModal("Contact Us")}
-              >
-                Contact us
-              </Button>
-            </div>
+            <form
+              className="mt-7 grid max-w-[520px] grid-cols-1 gap-3 sm:grid-cols-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                onOpenCallbackModal("Request a Concierge Consultation");
+              }}
+            >
+              <input
+                name="firstName"
+                placeholder="First name"
+                className="h-11 rounded-lg border border-[#F4F2ED]/14 bg-[#F4F2ED]/7 px-3.5 text-[13px] text-[#F4F2ED] placeholder:text-[#DDD7CA]/55 outline-none focus:border-[#E8D3A6]/60"
+              />
+              <input
+                name="lastName"
+                placeholder="Last name"
+                className="h-11 rounded-lg border border-[#F4F2ED]/14 bg-[#F4F2ED]/7 px-3.5 text-[13px] text-[#F4F2ED] placeholder:text-[#DDD7CA]/55 outline-none focus:border-[#E8D3A6]/60"
+              />
+              <input
+                name="email"
+                type="email"
+                placeholder="Email"
+                className="h-11 rounded-lg border border-[#F4F2ED]/14 bg-[#F4F2ED]/7 px-3.5 text-[13px] text-[#F4F2ED] placeholder:text-[#DDD7CA]/55 outline-none focus:border-[#E8D3A6]/60"
+              />
+              <input
+                name="phone"
+                type="tel"
+                placeholder="Phone"
+                className="h-11 rounded-lg border border-[#F4F2ED]/14 bg-[#F4F2ED]/7 px-3.5 text-[13px] text-[#F4F2ED] placeholder:text-[#DDD7CA]/55 outline-none focus:border-[#E8D3A6]/60"
+              />
+              <textarea
+                name="message"
+                placeholder="Tell us what you need"
+                rows={3}
+                className="h-20 resize-none rounded-lg border border-[#F4F2ED]/14 bg-[#F4F2ED]/7 px-3.5 py-3 text-[13px] text-[#F4F2ED] placeholder:text-[#DDD7CA]/55 outline-none focus:border-[#E8D3A6]/60 sm:col-span-2"
+              />
+              <label className="flex items-center gap-2 text-[11.5px] text-[#DDD7CA]/75 sm:col-span-2">
+                <input type="checkbox" className="accent-[#CDAF4E]" />
+                I agree to the terms and conditions
+              </label>
+              <div className="sm:col-span-2">
+                <Button
+                  variant="gold"
+                  size="md"
+                  type="submit"
+                >
+                  Submit inquiry
+                </Button>
+              </div>
+            </form>
           </div>
 
           {/* Right Navigation Columns */}

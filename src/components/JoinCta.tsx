@@ -27,7 +27,7 @@ export function JoinCta({ onOpenCallbackModal }: JoinCtaProps) {
 
       <div className="relative mx-auto max-w-[700px] px-5 sm:px-8 text-center">
         <h2 className="font-serif-display text-[36px] leading-[1.15] text-[#F4F2ED] sm:text-[44px]">
-          join today
+          Ready to experience healthcare that knows you?
         </h2>
         <p className="mt-4 text-[14.5px] leading-[1.65] text-[#F4F2ED]/90">
           Medicine built around you, not schedules. A personal physician who
@@ -38,18 +38,10 @@ export function JoinCta({ onOpenCallbackModal }: JoinCtaProps) {
           <Button
             variant="outline-light"
             size="md"
-            href="#memberships"
-            className="min-w-[136px]"
-          >
-            Learn more
-          </Button>
-          <Button
-            variant="outline-light"
-            size="md"
             onClick={() => onOpenCallbackModal("Join Today Consultation")}
             className="min-w-[136px]"
           >
-            Learn more
+            Request a consultation
           </Button>
         </div>
       </div>
