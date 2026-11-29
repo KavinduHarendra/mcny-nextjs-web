@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { Phone } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { MobileDrawer } from "@/components/MobileDrawer";
 import { Hero } from "@/components/Hero";
@@ -93,6 +94,17 @@ export default function HomePage() {
         contextTitle={callbackModal.context}
         onClose={() => setCallbackModal({ open: false })}
       />
+
+      {/* Floating Quick Callback Button — fixed bottom-right, always visible */}
+      <button
+        type="button"
+        onClick={() => openCallback("Quick Callback")}
+        aria-label="Request a phone callback"
+        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full shadow-2xl cursor-pointer transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E6CFA7]"
+        style={{ background: "linear-gradient(135deg, #E6CFA7 0%, #CDAF4E 100%)" }}
+      >
+        <Phone className="h-6 w-6 text-[#12231D]" />
+      </button>
     </div>
   );
 }

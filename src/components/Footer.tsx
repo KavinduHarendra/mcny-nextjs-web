@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUp, CheckCircle2, Phone, X } from "lucide-react";
+import { ArrowUp, CheckCircle2, X } from "lucide-react";
 import { FOOTER_LINKS_COL_1, FOOTER_LINKS_COL_2 } from "@/lib/site-data";
 import { Button } from "./Button";
 

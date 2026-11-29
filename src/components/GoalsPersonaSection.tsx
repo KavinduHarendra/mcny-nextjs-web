@@ -68,17 +68,20 @@ export function GoalsPersonaSection({
         </div>
 
         {/* 2-Column Split Layout */}
-        <div className="mt-9 grid grid-cols-1 gap-5 lg:grid-cols-12 items-stretch">
-          {/* Left 50%: 2x3 Grid of 6 Persona Cards */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div className="mt-9 grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+          {/* Left 50%: 2x3 Grid of 6 Persona Cards — equal height per row */}
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 grid-rows-3 gap-3.5">
             {PERSONAS.map((persona) => {
               const isSelected = persona.id === activePersona.id;
               return (
                 <button
                   key={persona.id}
                   type="button"
-                  onClick={() => setSelectedId(persona.id)}
-                  className={`group flex flex-col justify-between rounded-xl p-4 sm:p-5 text-left transition-all duration-200 cursor-pointer min-h-[158px] ${
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setSelectedId(persona.id);
+                  }}
+                  className={`group flex flex-col justify-between rounded-xl p-4 sm:p-5 text-left transition-all duration-200 cursor-pointer h-full ${
                     isSelected
                       ? "bg-[#577976] ring-1 ring-[#E6CFA7]/70 shadow-[0_14px_32px_rgba(0,0,0,0.28)]"
                       : "bg-[#4D6C68]/90 border border-[#F4F2ED]/10 hover:bg-[#557672] hover:border-[#E6CFA7]/40"
@@ -110,10 +113,10 @@ export function GoalsPersonaSection({
             })}
           </div>
 
-          {/* Right 50%: Active Detail Preview Card */}
+          {/* Right 50%: Active Detail Preview Card — fixed height, no layout shift */}
           <div className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-between overflow-hidden rounded-xl bg-[#4B6A65]/95 border border-[#F4F2ED]/14 p-5 sm:p-6 shadow-[0_22px_50px_rgba(0,0,0,0.3)]">
-              <div>
+            <div className="flex h-full flex-col overflow-hidden rounded-xl bg-[#4B6A65]/95 border border-[#F4F2ED]/14 p-5 sm:p-6 shadow-[0_22px_50px_rgba(0,0,0,0.3)]" style={{ minHeight: "100%" }}>
+              <div className="flex-shrink-0">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#12231D]">
                   <Image
                     src={activePersona.image}
@@ -123,23 +126,28 @@ export function GoalsPersonaSection({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#12231D]/50 via-transparent to-transparent" />
                 </div>
-
-                <h3 className="mt-5 font-serif-display text-[22px] leading-[1.2] text-[#F4F2ED] sm:text-[24px]">
-                  {activePersona.title}
-                </h3>
-                <p className="mt-3 text-[13px] leading-[1.65] text-[#F4F2ED]/90">
-                  {activePersona.detailDescription}
-                </p>
               </div>
 
-              <div className="mt-6 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenCallbackModal(activePersona.title)}
-                  className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#E6CFA7] underline underline-offset-4 decoration-[#E6CFA7]/60 hover:text-[#F4F2ED] cursor-pointer"
-                >
-                  {activePersona.ctaLabel}
-                </button>
+              <div className="mt-5 flex flex-col flex-1">
+                <h3 className="font-serif-display text-[22px] leading-[1.2] text-[#F4F2ED] sm:text-[24px]">
+                  {activePersona.title}
+                </h3>
+                <p className="mt-3 text-[13px] leading-[1.65] text-[#F4F2ED]/90 flex-1">
+                  {activePersona.detailDescription}
+                </p>
+
+                <div className="mt-6 pt-2">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenCallbackModal(activePersona.title);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#E6CFA7] underline underline-offset-4 decoration-[#E6CFA7]/60 hover:text-[#F4F2ED] cursor-pointer"
+                  >
+                    {activePersona.ctaLabel}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
