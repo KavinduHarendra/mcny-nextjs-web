@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId } from "react";
 
 interface BrandLogoProps {
   variant?: "horizontal" | "stacked";
@@ -16,6 +16,12 @@ export function BrandLogo({
   size = "md",
   className = "",
 }: BrandLogoProps) {
+  const rawId = useId();
+  const uid = rawId.replace(/:/g, "");
+  const badgeBgId = `mcBadgeBg-${uid}`;
+  const goldStrokeId = `mcGoldStroke-${uid}`;
+  const goldFillId = `mcGoldFill-${uid}`;
+
   const badgeDims =
     size === "sm"
       ? "h-9 w-9"
@@ -51,18 +57,18 @@ export function BrandLogo({
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="mcBadgeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id={badgeBgId} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#142C27" />
             <stop offset="65%" stopColor="#0D221D" />
             <stop offset="100%" stopColor="#071511" />
           </linearGradient>
-          <linearGradient id="mcGoldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id={goldStrokeId} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FADD9C" />
             <stop offset="45%" stopColor="#E8D3A6" />
             <stop offset="75%" stopColor="#CDAF4E" />
             <stop offset="100%" stopColor="#B08B3F" />
           </linearGradient>
-          <linearGradient id="mcGoldFill" x1="0%" y1="15%" x2="100%" y2="85%">
+          <linearGradient id={goldFillId} x1="0%" y1="15%" x2="100%" y2="85%">
             <stop offset="0%" stopColor="#F5DA8D" />
             <stop offset="48%" stopColor="#D4B153" />
             <stop offset="100%" stopColor="#B8903B" />
@@ -74,18 +80,18 @@ export function BrandLogo({
           width="116"
           height="116"
           rx="22"
-          fill="url(#mcBadgeBg)"
-          stroke="url(#mcGoldStroke)"
+          fill={`url(#${badgeBgId})`}
+          stroke={`url(#${goldStrokeId})`}
           strokeWidth="2.5"
         />
         {/* Interlocking MC Monogram */}
         <path
           d="M15 33 H25.5 L42.5 72 C53 49 69 32 90 32 C98 32 104 34.5 109 38 V49 H107 C103 40 96 36 88 36 C71 36 55 52 44.5 76 L41 79 L23.5 39.5 V85 H30 V88 H14 V85 H19.5 V36 H15 Z"
-          fill="url(#mcGoldFill)"
+          fill={`url(#${goldFillId})`}
         />
         <path
           d="M76 44.5 C67 51.5 63.5 61 65 71 C66.8 81.5 75.5 88.5 87.5 88.5 C96.5 88.5 104 84 109 76.5 L110.5 77.5 C106 87 96.5 91.5 86 91.5 C71 91.5 59.5 81 59.5 67.5 C59.5 55.5 66 47 75.5 43.5 Z"
-          fill="url(#mcGoldFill)"
+          fill={`url(#${goldFillId})`}
         />
       </svg>
 

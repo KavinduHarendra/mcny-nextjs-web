@@ -12,15 +12,12 @@ interface MobileDrawerProps {
   onOpenCallbackModal: (context?: string) => void;
 }
 
-/**
- * Full-height mobile navigation drawer matching "Components.pdf" & "Home • Mobile.pdf".
- */
 export function MobileDrawer({
   open,
   onClose,
   onOpenCallbackModal,
 }: MobileDrawerProps) {
-  const [expanded, setExpanded] = useState<string | null>("Tailored care");
+  const [expanded, setExpanded] = useState<string | null>("Tailored Care");
 
   useEffect(() => {
     if (!open) return;
@@ -39,14 +36,13 @@ export function MobileDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 lg:hidden flex justify-end bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 lg:hidden flex justify-end bg-black/65 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Mobile Navigation"
     >
-      <div className="relative flex h-full w-full max-w-[375px] flex-col bg-[#0D251F] border-l border-[#F4F2ED]/12 px-6 py-5 shadow-2xl overflow-y-auto">
-        {/* Drawer Header */}
-        <div className="flex items-center justify-between pb-6 border-b border-[#F4F2ED]/10">
+      <div className="relative flex h-full w-full max-w-[375px] flex-col bg-[#12231D] border-l border-[#F4F2ED]/12 px-6 py-5 shadow-2xl overflow-y-auto">
+        <div className="flex items-center justify-between pb-5 border-b border-[#F4F2ED]/10">
           <BrandLogo size="sm" />
           <button
             type="button"
@@ -59,7 +55,6 @@ export function MobileDrawer({
           </button>
         </div>
 
-        {/* Navigation Links & Accordions */}
         <nav className="mt-6 flex-1 space-y-2" aria-label="Mobile menu">
           {NAV_ITEMS.map((item) => {
             const hasChildren = Boolean(item.children?.length);
@@ -71,7 +66,7 @@ export function MobileDrawer({
                   key={item.label}
                   href={item.href}
                   onClick={onClose}
-                  className="flex items-center justify-between rounded-xl px-2 py-3 text-[15px] font-medium text-[#F4F2ED] hover:text-[#E8D3A6]"
+                  className="flex items-center justify-between rounded-xl px-2 py-3 text-[15px] font-medium text-[#F4F2ED] hover:text-[#E6CFA7]"
                 >
                   {item.label}
                 </a>
@@ -79,18 +74,18 @@ export function MobileDrawer({
             }
 
             return (
-              <div key={item.label} className="border-b border-[#F4F2ED]/8 pb-2">
+              <div key={item.label} className="border-b border-[#F4F2ED]/10 pb-2">
                 <button
                   type="button"
                   onClick={() =>
                     setExpanded(isExpanded ? null : item.label)
                   }
-                  className="flex w-full items-center justify-between rounded-xl px-2 py-3 text-left text-[15px] font-medium text-[#F4F2ED] hover:text-[#E8D3A6]"
+                  className="flex w-full items-center justify-between rounded-xl px-2 py-3 text-left text-[15px] font-medium text-[#F4F2ED] hover:text-[#E6CFA7]"
                   aria-expanded={isExpanded}
                 >
                   <span>{item.label}</span>
                   <ChevronDown
-                    className={`h-4 w-4 text-[#E8D3A6] transition-transform duration-200 ${
+                    className={`h-4 w-4 text-[#E6CFA7] transition-transform duration-200 ${
                       isExpanded ? "rotate-180" : ""
                     }`}
                   />
@@ -102,7 +97,7 @@ export function MobileDrawer({
                         key={child.label}
                         href={child.href}
                         onClick={onClose}
-                        className="block rounded-lg px-2.5 py-2 text-[13.5px] text-[#DDD7CA]/85 hover:bg-[#1C352F] hover:text-[#F4F2ED]"
+                        className="block rounded-lg px-2.5 py-2 text-[13.5px] text-[#DDD7CA]/85 hover:bg-[#243E37] hover:text-[#F4F2ED]"
                       >
                         {child.label}
                       </a>
@@ -114,18 +109,17 @@ export function MobileDrawer({
           })}
         </nav>
 
-        {/* Bottom Action Buttons */}
         <div className="mt-8 flex flex-col gap-3 pt-4 border-t border-[#F4F2ED]/10">
           <Button
-            variant="gold"
+            variant="champagne"
             size="md"
             className="w-full"
             onClick={() => {
               onClose();
-              onOpenCallbackModal("Request Callback");
+              onOpenCallbackModal("Patient Portal Access");
             }}
           >
-            Request callback
+            Patient Portal
           </Button>
           <Button
             variant="outline-light"
@@ -136,18 +130,7 @@ export function MobileDrawer({
               onOpenCallbackModal("Contact Us");
             }}
           >
-            Contact us
-          </Button>
-          <Button
-            variant="dark"
-            size="md"
-            className="w-full"
-            onClick={() => {
-              onClose();
-              onOpenCallbackModal("Patient Portal Access");
-            }}
-          >
-            Patient Portal
+            Contact Us
           </Button>
         </div>
       </div>

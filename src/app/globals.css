@@ -1,47 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  /* Brand Surfaces */
-  --mcny-forest-950: #0a1b17;
-  --mcny-forest-900: #0d302d;
-  --mcny-forest-800: #1c352f;
-  --mcny-forest-700: #24453e;
+  /* Brand Surfaces (Matched to Reference Screenshot) */
+  --mcny-canvas-deep: #12231d;
+  --mcny-canvas-primary: #152b24;
+  --mcny-sage-card: #52726f;
+  --mcny-sage-preview: #4b6a65;
+  --mcny-footer-bg: #111e22;
 
   /* Light & Text Surfaces */
   --mcny-ivory-100: #f4f2ed;
-  --mcny-ivory-200: #f7f3e9;
-  --mcny-ivory-300: #f2eadb;
   --mcny-cream-muted: #ddd7ca;
 
-  /* Metallic Gold Palette */
-  --mcny-gold-200: #fadd9c;
-  --mcny-gold-300: #e8d3a6;
-  --mcny-gold-400: #cdaf4e;
-  --mcny-gold-500: #b08b3f;
-  --mcny-gold-600: #8a7434;
+  /* Champagne / Beige-Gold Palette */
+  --mcny-champagne: #e6cfa7;
+  --mcny-champagne-hover: #efddb9;
+  --mcny-gold-accent: #deb45e;
 
   /* Typography */
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
-
-  /* Semantic Aliases */
-  --bg-canvas: #142a24;
-  --text-primary: var(--mcny-ivory-100);
-  --text-secondary: var(--mcny-cream-muted);
-  --border-subtle: rgba(244, 242, 237, 0.14);
-  --border-light: rgba(244, 242, 237, 0.48);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--mcny-forest-950);
+    scroll-padding-top: 76px;
+    background-color: var(--mcny-canvas-deep);
     color: var(--mcny-ivory-100);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #142a24;
+    background-color: var(--mcny-canvas-deep);
     color: var(--mcny-ivory-100);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -53,58 +44,15 @@
   font-family: var(--font-serif);
 }
 
+.bg-champagne-pill {
+  background-color: var(--mcny-champagne);
+  color: #12231d;
+}
+
+.bg-champagne-pill:hover {
+  background-color: var(--mcny-champagne-hover);
+}
+
 .bg-gold-metallic {
-  background: linear-gradient(
-    115deg,
-    #f3d98b 0%,
-    #e2be62 35%,
-    #cdaf4e 68%,
-    #b08b3f 100%
-  );
-}
-
-.bg-gold-metallic:hover {
-  background: linear-gradient(
-    115deg,
-    #fadd9c 0%,
-    #e8ca74 40%,
-    #d6b85a 72%,
-    #bd9748 100%
-  );
-}
-
-.text-gold-gradient {
-  background: linear-gradient(135deg, #fadd9c 0%, #e8d3a6 45%, #cdaf4e 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.surface-card-dark {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(13, 48, 45, 0.45) 100%
-  );
-  border: 1px solid rgba(244, 242, 237, 0.14);
-}
-
-.surface-glass-nav {
-  background: linear-gradient(
-    90deg,
-    rgba(31, 45, 76, 0.72) 0%,
-    rgba(18, 38, 44, 0.78) 50%,
-    rgba(31, 45, 76, 0.72) 100%
-  );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-/* Subtle custom scrollbar for horizontal carousels if needed */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  background: linear-gradient(135deg, #ecc976 0%, #deb45e 55%, #c79a41 100%);
 }

@@ -59,8 +59,12 @@ export function TriageCallbackModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="triage-modal-title"
+      onClick={handleClose}
     >
-      <div className="relative my-8 w-full max-w-[600px] rounded-2xl bg-[#F4F2ED] p-6 sm:p-10 text-[#1C352F] shadow-[0_28px_70px_rgba(0,0,0,0.45)]">
+      <div
+        className="relative my-8 w-full max-w-[600px] rounded-2xl bg-[#F4F2ED] p-6 sm:p-10 text-[#1C352F] shadow-[0_28px_70px_rgba(0,0,0,0.45)]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           type="button"
           onClick={handleClose}

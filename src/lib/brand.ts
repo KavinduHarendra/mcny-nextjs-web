@@ -1,28 +1,26 @@
 /**
  * Centralized Medical Concierge NY (MCNY) Design Tokens
- * Extracted from "Branding Dark.pdf", "Home • Mobile.pdf",
- * "Branding Parking lot.pdf", and "Components.pdf".
+ * Aligned with the updated visual design system.
  */
 export const brandTokens = {
   colors: {
-    forestDeep: "#0A1B17",
-    forestDark: "#0D302D",
-    forestPrimary: "#1C352F",
-    forestElevated: "#24453E",
+    canvasDeep: "#12231D",
+    canvasPrimary: "#152B24",
+    cardSage: "#52726F",
+    cardSageDark: "#4B6A65",
+    cardSageDeep: "#243E37",
+    footerBg: "#111E22",
     ivoryLight: "#F4F2ED",
-    ivoryTint: "#F7F3E9",
-    creamSoft: "#F2EADB",
     creamMuted: "#DDD7CA",
-    goldBright: "#FADD9C",
-    goldChampagne: "#E8D3A6",
-    goldPrimary: "#CDAF4E",
-    goldBurnished: "#B08B3F",
-    goldAntique: "#8A7434",
+    champagneGold: "#E6CFA7",
+    champagneGoldHover: "#EFDCB8",
+    goldAccent: "#DEB45E",
+    goldMuted: "#CDAF4E",
   },
   radii: {
     pill: "9999px",
-    card: "1rem",
-    cardLg: "1.25rem",
-    badge: "0.625rem",
+    card: "0.75rem",
+    cardLg: "1rem",
+    badge: "0.5rem",
   },
 } as const;

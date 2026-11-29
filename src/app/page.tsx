@@ -4,13 +4,14 @@ import React, { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { MobileDrawer } from "@/components/MobileDrawer";
 import { Hero } from "@/components/Hero";
-import { PersonaCarousel } from "@/components/PersonaCarousel";
-import { MembershipCards } from "@/components/MembershipCards";
-import { Testimonials } from "@/components/Testimonials";
-import { TrustStats } from "@/components/TrustStats";
-import { CareRegions } from "@/components/CareRegions";
-import { ResourceAndBlogSection } from "@/components/ResourceAndBlogSection";
-import { JoinCta } from "@/components/JoinCta";
+import { VideoBanner } from "@/components/VideoBanner";
+import { GoalsPersonaSection } from "@/components/GoalsPersonaSection";
+import { MembershipTiers } from "@/components/MembershipTiers";
+import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
+import { TrustMetrics } from "@/components/TrustMetrics";
+import { ServiceMapSection } from "@/components/ServiceMapSection";
+import { FeaturedInsights } from "@/components/FeaturedInsights";
+import { ConversionBanner } from "@/components/ConversionBanner";
 import { Footer } from "@/components/Footer";
 import { TriageCallbackModal } from "@/components/TriageCallbackModal";
 
@@ -25,7 +26,7 @@ export default function HomePage() {
     setCallbackModal({ open: true, context });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#142A24] text-[#F4F2ED]">
+    <div className="min-h-screen flex flex-col bg-[#12231D] text-[#F4F2ED]">
       <Navbar
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
         onOpenCallbackModal={openCallback}
@@ -38,15 +39,14 @@ export default function HomePage() {
       />
 
       <main className="flex-1">
-        {/* Hero Band */}
-        <Hero onOpenCallbackModal={openCallback} />
+        {/* 1-2. Panoramic Luxury Clinic Lobby Hero */}
+        <Hero />
 
-        {/* Deep Forest Green Canvas with Flowing Ribbon Motif */}
-        <div className="relative overflow-hidden bg-[#142923]">
-          {/* Subtle Repeating Ribbon Texture (from Branding Dark.pdf) */}
+        {/* Deep Forest Green Canvas with Flowing Organic Ribbon Motif */}
+        <div className="relative overflow-hidden bg-[#12231D]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-75 bg-repeat-y bg-top"
+            className="pointer-events-none absolute inset-0 opacity-80 bg-repeat-y bg-top"
             style={{
               backgroundImage: "url('/images/forest-ribbon-bg.jpg')",
               backgroundSize: "100% auto",
@@ -54,23 +54,38 @@ export default function HomePage() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#142923]/30 via-transparent to-[#142923]/60"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#12231D]/35 via-transparent to-[#12231D]/55"
           />
 
           <div className="relative">
-            <PersonaCarousel onOpenCallbackModal={openCallback} />
-            <MembershipCards onOpenCallbackModal={openCallback} />
-            <Testimonials />
-            <TrustStats onOpenCallbackModal={openCallback} />
-            <CareRegions onOpenCallbackModal={openCallback} />
-            <ResourceAndBlogSection onOpenCallbackModal={openCallback} />
+            {/* 3. Centered Overlapping Video Feature Banner */}
+            <VideoBanner onOpenCallbackModal={openCallback} />
+
+            {/* 4. Goals & Interactive 6-Card Persona Selector */}
+            <GoalsPersonaSection onOpenCallbackModal={openCallback} />
+
+            {/* 5. 3-Column Membership Tiers */}
+            <MembershipTiers onOpenCallbackModal={openCallback} />
+
+            {/* 6. 2-Column Side-by-Side Testimonials Carousel */}
+            <TestimonialsCarousel />
+
+            {/* 7. Trust Metrics & Secondary Membership Intro */}
+            <TrustMetrics />
+
+            {/* 8. Care Delivery & US Silhouette Service Map */}
+            <ServiceMapSection onOpenCallbackModal={openCallback} />
+
+            {/* 9. Featured Insights */}
+            <FeaturedInsights onOpenCallbackModal={openCallback} />
           </div>
         </div>
 
-        {/* Join Today Callout Band */}
-        <JoinCta onOpenCallbackModal={openCallback} />
+        {/* 10. Bottom Warm Amber-Gold & Navy Conversion Banner */}
+        <ConversionBanner onOpenCallbackModal={openCallback} />
       </main>
 
+      {/* 11. Slate-Navy Footer with Embedded Inquiry Form */}
       <Footer onOpenCallbackModal={openCallback} />
 
       <TriageCallbackModal

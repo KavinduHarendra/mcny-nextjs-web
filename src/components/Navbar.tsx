@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/site-data";
 import { BrandLogo } from "./BrandLogo";
 import { Button } from "./Button";
@@ -18,17 +18,17 @@ export function Navbar({
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 
   return (
-    <header className="sticky top-0 z-40 w-full surface-glass-nav border-b border-[#F4F2ED]/10">
-      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-10">
+    <header className="sticky top-0 z-40 w-full bg-[#152121]/92 backdrop-blur-md border-b border-[#F4F2ED]/10">
+      <div className="mx-auto flex h-[64px] max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-10">
         {/* Left Brand Mark */}
         <a
           href="#hero"
-          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8D3A6] rounded-md"
+          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E6CFA7] rounded-md"
         >
           <BrandLogo size="sm" />
         </a>
 
-        {/* Desktop Navigation */}
+        {/* Center Navigation Links with Dropdowns */}
         <nav
           aria-label="Primary navigation"
           className="hidden lg:flex items-center gap-7"
@@ -45,7 +45,7 @@ export function Navbar({
                 <a
                   href={item.href}
                   onFocus={() => hasChildren && setOpenMenu(item.label)}
-                  className="inline-flex items-center gap-1 py-2 text-[13px] font-normal text-[#F4F2ED]/90 transition-colors hover:text-[#E8D3A6]"
+                  className="inline-flex items-center gap-1 py-2 text-[12.5px] font-normal text-[#F4F2ED]/90 transition-colors hover:text-[#E6CFA7]"
                 >
                   <span>{item.label}</span>
                   {hasChildren && (
@@ -57,16 +57,15 @@ export function Navbar({
                   )}
                 </a>
 
-                {/* Dropdown Menu (aligned with Components.pdf) */}
                 {hasChildren && openMenu === item.label && (
                   <div className="absolute left-0 top-full pt-1.5 z-50">
-                    <div className="w-64 rounded-2xl bg-[#0D221D]/98 border border-[#F4F2ED]/14 p-2 shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+                    <div className="w-64 rounded-2xl bg-[#12231D]/98 border border-[#F4F2ED]/15 p-2 shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl">
                       {item.children!.map((child) => (
                         <a
                           key={child.label}
                           href={child.href}
                           onClick={() => setOpenMenu(null)}
-                          className="block rounded-xl px-3.5 py-2.5 text-[13px] text-[#F4F2ED]/90 transition-colors hover:bg-[#1C352F] hover:text-[#E8D3A6]"
+                          className="block rounded-xl px-3.5 py-2.5 text-[12.5px] text-[#F4F2ED]/90 transition-colors hover:bg-[#243E37] hover:text-[#E6CFA7]"
                         >
                           <div className="font-medium">{child.label}</div>
                           {child.description && (
@@ -82,34 +81,34 @@ export function Navbar({
               </div>
             );
           })}
-
-          <div className="flex items-center gap-2.5 pl-2">
-            <Button
-              variant="outline-light"
-              size="sm"
-              className="px-4 py-1.5 text-[12.5px]"
-              onClick={() => onOpenCallbackModal("Contact Us")}
-            >
-              Contact us
-            </Button>
-            <Button
-              variant="dark"
-              size="sm"
-              className="px-4 py-1.5 text-[12.5px]"
-              onClick={() => onOpenCallbackModal("Patient Portal Access")}
-            >
-              Patient Portal
-            </Button>
-          </div>
         </nav>
 
-        {/* Mobile "Menu" Toggle (aligned with Home • Mobile.pdf) */}
+        {/* Right Actions: Outlined Contact Us + Solid Beige-Gold Patient Portal */}
+        <div className="hidden lg:flex items-center gap-2.5">
+          <Button
+            variant="outline-light"
+            size="sm"
+            onClick={() => onOpenCallbackModal("Contact Us")}
+          >
+            Contact Us
+          </Button>
+          <Button
+            variant="champagne"
+            size="sm"
+            onClick={() => onOpenCallbackModal("Patient Portal Access")}
+          >
+            Patient Portal
+          </Button>
+        </div>
+
+        {/* Mobile Hamburger Menu Toggle */}
         <button
           type="button"
           onClick={onOpenMobileMenu}
-          className="lg:hidden inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[14px] font-normal text-[#F4F2ED] transition-colors hover:bg-[#F4F2ED]/10 focus-visible:outline-2 focus-visible:outline-[#E8D3A6]"
+          className="lg:hidden inline-flex items-center gap-2 rounded-full border border-[#F4F2ED]/20 px-3.5 py-1.5 text-[13px] font-medium text-[#F4F2ED] transition-colors hover:bg-[#F4F2ED]/10"
           aria-label="Open navigation menu"
         >
+          <Menu className="h-4 w-4 text-[#E6CFA7]" />
           <span>Menu</span>
         </button>
       </div>
