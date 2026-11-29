@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Surfaces (Matched to Reference Screenshot) */
+  --mcny-canvas-deep: #12231d;
+  --mcny-canvas-primary: #152b24;
+  --mcny-sage-card: #52726f;
+  --mcny-sage-preview: #4b6a65;
+  --mcny-footer-bg: #111e22;
+
+  /* Light & Text Surfaces */
+  --mcny-ivory-100: #f4f2ed;
+  --mcny-cream-muted: #ddd7ca;
+
+  /* Champagne / Beige-Gold Palette */
+  --mcny-champagne: #e6cfa7;
+  --mcny-champagne-hover: #efddb9;
+  --mcny-gold-accent: #deb45e;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    background-color: var(--mcny-canvas-deep);
+    color: var(--mcny-ivory-100);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--mcny-canvas-deep);
+    color: var(--mcny-ivory-100);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.bg-champagne-pill {
+  background-color: var(--mcny-champagne);
+  color: #12231d;
+}
+
+.bg-champagne-pill:hover {
+  background-color: var(--mcny-champagne-hover);
+}
+
+.bg-gold-metallic {
+  background: linear-gradient(135deg, #ecc976 0%, #deb45e 55%, #c79a41 100%);
+}
